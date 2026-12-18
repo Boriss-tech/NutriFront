@@ -1,0 +1,54 @@
+:root {
+  /* Color — "Mármol lavanda" (lavanda, púrpura, violeta, periwinkle, mármol) */
+  --color-bg: #f8f6fb;
+  --color-bg-alt: #efe8f9;
+  --color-surface: #ffffff;
+  --color-text: #2a1b45;
+  --color-text-muted: #6b5c87;
+  --color-accent: #6c3fa0;
+  --color-accent-hover: #7c4dbe;
+  --color-on-accent: #ffffff;
+  --color-border: rgba(60, 30, 90, 0.14);
+  --color-periwinkle: #8e9ef5;
+  --color-lavender: #e4dbf7;
+  --color-violet-deep: #3d2166;
+
+  /* Tipografía */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-lg: 1.125rem;
+  --fs-h1: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --fs-h2: clamp(2rem, 3vw + 1rem, 3rem);
+  --fs-h3: clamp(1.5rem, 2vw + 1rem, 2rem);
+
+  --lh-body: 1.6;
+  --lh-heading: 1.15;
+
+  /* Espaciado (escala generosa, landing marketing) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+
+  /* Bordes y transiciones */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-full: 999px;
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  /* Accesibilidad */
+  --focus-ring: 0 0 0 3px rgba(108, 63, 160, 0.45);
+  --shadow-soft: 0 20px 40px rgba(61, 33, 102, 0.16);
+}

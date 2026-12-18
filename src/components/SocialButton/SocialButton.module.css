@@ -1,0 +1,72 @@
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-periwinkle);
+  opacity: 0.9;
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 0.4s, border-radius 0.4s, background 0.4s, opacity 0.4s;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s;
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon svg path {
+  fill: #fff;
+}
+
+.text {
+  position: absolute;
+  width: 120px;
+  text-align: center;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.button:hover,
+.button:focus-visible {
+  width: 110px;
+  border-radius: 30px;
+  opacity: 1;
+  background: var(--hover-bg);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.button:hover .text,
+.button:focus-visible .text {
+  opacity: 1;
+}
+
+.button:hover .icon,
+.button:focus-visible .icon {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon,
+  .text {
+    transition-duration: 0.01ms;
+  }
+}
