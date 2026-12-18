@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Reveal from '../Reveal/Reveal.jsx'
 import styles from './Proceso.module.css'
 
 const ACCORDION_IMAGE = '/imgs/nutricion.jfif'
@@ -48,7 +49,7 @@ function Proceso() {
   return (
     <section id="proceso" className={styles.proceso}>
       <div className={styles.inner}>
-        <div className={styles.accordion}>
+        <Reveal className={styles.accordion}>
           {STEPS.map((step, index) => (
             <button
               key={step.title}
@@ -67,16 +68,16 @@ function Proceso() {
               </span>
             </button>
           ))}
-        </div>
+        </Reveal>
 
-        <div className={styles.panel}>
+        <Reveal className={styles.panel} delay={0.15}>
           {/* key fuerza el remontaje para reiniciar la animación de entrada en cada cambio */}
           <div key={activeStep.title} className={styles.panelContent}>
             <p className={styles.eyebrow}>{activeStep.eyebrow}</p>
             <h2 className={styles.panelTitle}>{activeStep.title}</h2>
             <p className={styles.panelDescription}>{activeStep.description}</p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

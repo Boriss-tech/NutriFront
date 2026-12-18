@@ -17,8 +17,8 @@
   justify-content: space-between;
   gap: var(--space-3);
   width: 100%;
-  max-width: 1300px;
-  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  max-width: 1200px;
+  padding: 0.45rem 0.6rem 0.45rem 1.25rem;
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(1px);
   border: 1px solid var(--color-border);
@@ -34,7 +34,7 @@
 
 .logoText {
   font-family: var(--font-heading);
-  font-size: 1.900rem;
+  font-size: clamp(1.4rem, 1vw + 1rem, 1.75rem);
   font-weight: 700;
   color: var(--color-text);
 }
@@ -46,7 +46,16 @@
 .navDesktop {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+
+.navLink,
+.mobileNavLink {
+  --nav-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  transition: color 400ms var(--nav-ease), transform 400ms var(--nav-ease);
 }
 
 .navLink {
@@ -55,13 +64,46 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  transition: color var(--transition-fast);
-  white-space: nowrap;
+}
+
+/* Subrayado que crece desde el centro hacia los lados */
+.navLink::after,
+.mobileNavLink::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  transition: width 400ms var(--nav-ease), left 400ms var(--nav-ease);
 }
 
 .navLink:hover,
-.navLink:focus-visible {
+.navLink:focus-visible,
+.mobileNavLink:hover,
+.mobileNavLink:focus-visible {
   color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after,
+.mobileNavLink:hover::after,
+.mobileNavLink:focus-visible::after {
+  width: 100%;
+  left: 0%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .navLink::after,
+  .mobileNavLink,
+  .mobileNavLink::after {
+    transition: none;
+  }
 }
 
 .actions {
@@ -101,9 +143,9 @@
   color: var(--color-on-accent);
   font-size: var(--fs-sm);
   font-weight: 600;
-  padding: 0.65rem 1.4rem;
+  padding: 0.55rem 1.2rem;
   border-radius: var(--radius-full);
-  min-height: 44px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -167,12 +209,6 @@
   font-size: var(--fs-lg);
   font-weight: 500;
   color: var(--color-text);
-  white-space: nowrap;
-}
-
-.mobileNavLink:hover,
-.mobileNavLink:focus-visible {
-  color: var(--color-accent);
 }
 
 .closeMenu {

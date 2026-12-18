@@ -74,7 +74,7 @@ function Hero() {
     >
       <div className={styles.left}>
         <motion.div variants={itemVariants} className={styles.brand}>
-          <img src={LOGO_SRC} alt="NutriJavi" className={styles.logoImg} />
+          <img src={LOGO_SRC} alt="NutriJavy" className={styles.logoImg} />
           {/* <span className={styles.slogan}>Estilo de vida, no dieta</span> */}
         </motion.div>
 

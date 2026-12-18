@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import Header from './components/Header/Header.jsx'
 import Hero from './components/Hero/Hero.jsx'
 import About from './components/About/About.jsx'
@@ -7,7 +8,7 @@ import BackToTop from './components/BackToTop/BackToTop.jsx'
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Header />
       <main>
         <Hero />
@@ -16,7 +17,7 @@ function App() {
       </main>
       <Footer />
       <BackToTop />
-    </>
+    </MotionConfig>
   )
 }
 

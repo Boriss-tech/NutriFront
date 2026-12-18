@@ -41,7 +41,7 @@ function Header() {
       <div className={styles.pill}>
         <a href="#inicio" className={styles.logoLink} onClick={closeMenu}>
           <span className={styles.logoText}>
-            Nutri<span>Javi</span>
+            Nutri<span>Javy</span>
           </span>
         </a>
 

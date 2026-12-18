@@ -8,10 +8,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* Red de seguridad: nunca mostrar scroll horizontal */
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
